@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Автосалон – Панель управления</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/input.css" />
+  <script type="module" src="./js/cars.js"></script>
+</head>
+<body class="min-h-screen bg-bg font-main text-text px-4 py-8">
+  <main class="max-w-6xl mx-auto flex flex-col gap-6">
+
+    <header class="flex items-center justify-between gap-4 p-6 bg-surface border border-accent rounded-2xl shadow-sm">
+      <h1 class="text-2xl font-bold">Автосалон</h1>
+      <button
+        class="h-10 px-5 text-sm font-semibold border border-accent rounded-xl cursor-pointer hover:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        type="button"
+        id="logout-btn"
+      >
+        Выйти
+      </button>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+
+      <!-- Левая колонка: таблица данных -->
+      <section class="lg:col-span-2 bg-surface border border-accent rounded-2xl p-6 shadow-sm overflow-x-auto">
+        <h2 class="text-lg font-bold mb-4">Таблица данных</h2>
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-accent text-sm font-semibold bg-bg/60">
+              <th class="py-3 px-4">Марка</th>
+              <th class="py-3 px-4">Модель</th>
+              <th class="py-3 px-4">Год выпуска</th>
+              <th class="py-3 px-4">Цена</th>
+              <th class="py-3 px-4 text-right">Действия</th>
+            </tr>
+          </thead>
+          <tbody id="cars-tbody" class="divide-y divide-accent text-sm"></tbody>
+        </table>
+      </section>
+
+      <!-- Правая колонка: форма добавления -->
+      <section class="bg-surface border border-accent rounded-2xl p-6 shadow-sm">
+        <h2 class="text-lg font-bold mb-4">Форма добавления данных</h2>
+        <form class="flex flex-col gap-3" id="car-form">
+          <div class="flex flex-col gap-1">
+            <label class="text-sm font-semibold" for="brand">Марка</label>
+            <input
+              class="w-full h-11 px-3 bg-surface border border-accent rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary user-invalid:border-danger"
+              type="text"
+              id="brand"
+              name="brand"
+              placeholder="Например, Toyota"
+              required
+            />
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label class="text-sm font-semibold" for="model">Модель</label>
+            <input
+              class="w-full h-11 px-3 bg-surface border border-accent rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary user-invalid:border-danger"
+              type="text"
+              id="model"
+              name="model"
+              placeholder="Например, Camry"
+              required
+            />
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label class="text-sm font-semibold" for="year">Год выпуска</label>
+            <input
+              class="w-full h-11 px-3 bg-surface border border-accent rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary user-invalid:border-danger"
+              type="number"
+              id="year"
+              name="year"
+              placeholder="2024"
+              min="1000"
+              max="2100"
+              required
+            />
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label class="text-sm font-semibold" for="price">Цена</label>
+            <input
+              class="w-full h-11 px-3 bg-surface border border-accent rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary user-invalid:border-danger"
+              type="number"
+              id="price"
+              name="price"
+              placeholder="2500000"
+              min="0"
+              step="1"
+              required
+            />
+          </div>
+
+          <button
+            class="w-full h-11 mt-2 px-4 text-sm font-semibold uppercase text-surface bg-primary rounded-lg cursor-pointer hover:brightness-90 disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            type="submit"
+          >
+            Добавить
+          </button>
+        </form>
+
+        <p
+          class="hidden mt-4 px-3 py-2 text-sm font-semibold text-danger bg-danger/10 border border-danger rounded-lg"
+          id="cars-message"
+          role="alert"
+        ></p>
+      </section>
+
+    </div>
+  </main>
+</body>
+</html>
